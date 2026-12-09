@@ -1,0 +1,102 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Two grid vertices are adjacent if they differ by $1$ in absolute value in exactly one coordinate and agree in the others.",
+      "id": "integer-grid",
+      "lean_fragment": "abbrev IntegerGridConjecture28.Vertex (d : ℕ) := Fin d → ℤ\n\n/-- The nearest-neighbor graph on the full integer lattice. -/\ndef IntegerGridConjecture28.grid (d : ℕ) : SimpleGraph (IntegerGridConjecture28.Vertex d) where\n  Adj x y := ∃ i, (y i = x i + 1 ∨ y i = x i - 1) ∧\n    ∀ j, j ≠ i → y j = x j",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "An odd independent set $S$ is an independent set such that every vertex outside $S$ has either zero or an odd number of neighbors in $S$.",
+      "id": "odd-independent-sets",
+      "lean_fragment": "G.IsIndepSet S ∧ ∀ x ∉ S, (G.neighborSet x ∩ S).Finite ∧\n    ((G.neighborSet x ∩ S).ncard = 0 ∨ Odd (G.neighborSet x ∩ S).ncard)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For a positive integer $n$ and $a\\in\\mathbb Z^d$, put $B_n(a)=a+\\{0,\\ldots,n-1\\}^d$. The density is $\\sup_S\\limsup_{n\\to\\infty}\\sup_{a\\in\\mathbb Z^d}|S\\cap B_n(a)|/n^d$",
+      "id": "translated-box-fraction",
+      "lean_fragment": "fun i => a i + (t i).val\n\nprivate theorem boxPoint_injective {d n : ℕ} (a : IntegerGridConjecture28.Vertex d) :\n    Function.Injective (boxPoint (n := n) a) := by\n  intro t u h\n  funext i\n  apply Fin.ext\n  have he := congrFun h i\n  dsimp [boxPoint] at he\n  omega\n\n/-- The side-`n` box with arbitrary integer lower corner `a`. -/\nnoncomputable def IntegerGridConjecture28.box {d : ℕ}\n    (a : IntegerGridConjecture28.Vertex d) (n : ℕ) : Finset (IntegerGridConjecture28.Vertex d) :=\n  Finset.univ.map ⟨boxPoint (n := n) a, boxPoint_injective a⟩\n\nopen scoped Classical in\nprivate noncomputable def selected {V : Type*} (S : Set V) (T : Finset V) : Finset V :=\n  T.filter (· ∈ S)\n\n/-- The fraction of selected vertices in the translated box. -/\nnoncomputable def IntegerGridConjecture28.boxDensity {d : ℕ}\n    (S : Set (IntegerGridConjecture28.Vertex d)) (a : IntegerGridConjecture28.Vertex d) (n : ℕ) : ℝ :=\n  ((selected S (IntegerGridConjecture28.box a n)).card : ℝ) / (n : ℝ)^d",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The density is $\\sup_S\\limsup_{n\\to\\infty}\\sup_{a\\in\\mathbb Z^d}|S\\cap B_n(a)|/n^d$, where $S$ ranges over all odd independent sets of the grid.",
+      "id": "density-quantifier-order",
+      "lean_fragment": "limsup (fun n => ⨆ a : IntegerGridConjecture28.Vertex d, IntegerGridConjecture28.boxDensity S a n)\n    atTop\n\n/-- The supremum of the upper densities of all odd-independent sets in dimension `d`. -/\nnoncomputable def IntegerGridConjecture28.oddGridDensity (d : ℕ) : ℝ :=\n  ⨆ S : {S : Set (IntegerGridConjecture28.Vertex d) //\n    IntegerGridConjecture28.IsOddIndependent (IntegerGridConjecture28.grid d) S},\n    IntegerGridConjecture28.upperDensity S.val",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Decide whether the following conjecture holds as $d$ tends to infinity through the positive integers.\n\n$$\\lim_{d\\to\\infty}\\varrho_{\\mathrm{od}}(G_{d;\\infty})=\\frac{1}{3}.$$",
+      "id": "conjecture-28-limit",
+      "lean_fragment": "Tendsto (fun n : ℕ => IntegerGridConjecture28.oddGridDensity (n + 1)) atTop (𝓝 (1 / 3 : ℝ))",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-6b07dc7d4cb53135f947b8a56217b15e88fb1536",
+  "reading": {
+    "en": {
+      "contribution": "The Lean proposition formalizes the full conjecture on integer lattices. It forms the normalized box counts, takes the supremum over translations before the limit superior, and takes the supremum over odd independent sets before testing the dimension limit.",
+      "credit": "Yair Caro, Mirko Petruševski, Riste Škrekovski and Zsolt Tuza pose the conjecture on page 26 of arXiv:2510.01897v1 (2025) and give the lower bound in Theorem 14. The pinned TrureTuring development proves the limit is 1/2 and refutes the conjecture.",
+      "motivation": "Theorem 14 gives a strong odd 3-coloring in every positive dimension and implies an odd independence density of at least 1/3. Conjecture 28 asks whether this density bound is asymptotically sharp.",
+      "statement": "For each positive integer $d$, let $G_{d;\\infty}$ be the Cartesian product of $d$ doubly infinite paths on the vertex set $\\mathbb Z^d$. Let $\\varrho_{\\mathrm{od}}(G_{d;\\infty})$ be its odd independence density. Decide whether the following conjecture holds as $d$ tends to infinity through the positive integers.\n\n$$\\lim_{d\\to\\infty}\\varrho_{\\mathrm{od}}(G_{d;\\infty})=\\frac{1}{3}.$$",
+      "title": "Caro, Petruševski, Škrekovski and Tuza’s Conjecture 28 on odd independence density in integer grids"
+    },
+    "zh": {
+      "contribution": "Lean 陈述保留整数网格上的完整猜想。对固定奇独立集先按边长取所有平移盒中所选顶点比例的上确界，再取上极限。随后对所有奇独立集取上确界，最后判断维数极限。",
+      "credit": "Yair Caro、Mirko Petruševski、Riste Škrekovski 与 Zsolt Tuza 在 arXiv:2510.01897v1（2025）第 26 页提出猜想，并在定理 14 给出下界。固定版本的 TrureTuring 证明极限为二分之一并否证该猜想。",
+      "motivation": "原文定理 14 给出每个正维整数网格的强奇三染色，因而奇独立密度至少为三分之一。猜想 28 问这个下界在维数趋于无穷时是否渐近最优。",
+      "statement": "对每个正整数 $d$，令 $G_{d;\\infty}$ 为 $d$ 条双向无穷路径的笛卡尔积，其顶点集为 $\\mathbb Z^d$。记其奇独立密度为 $\\varrho_{\\mathrm{od}}(G_{d;\\infty})$。判断下述猜想是否成立，其中 $d$ 遍历正整数并趋于无穷。\n\n$$\\lim_{d\\to\\infty}\\varrho_{\\mathrm{od}}(G_{d;\\infty})=\\frac{1}{3}.$$",
+      "title": "Caro、Petruševski、Škrekovski 与 Tuza 的猜想 28（高维整数网格的奇独立密度）"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-075748-4E08-CaroEtAlOddIndependenceGridDensityLimit",
+  "review_scope": {
+    "boundary_cases": "The target covers dimension one and all successors. Zero dimension is excluded by the sequence index. Side length one gives a singleton box. Side length zero is an auxiliary value irrelevant to atTop.",
+    "correspondence": {
+      "conclusion": "The frozen proposition asserts convergence of the grid density through the positive integer dimensions to the real number 1/3.",
+      "correspondence": "An integer vector plus a Fin n offset in each coordinate lists exactly the side-n box. The normalized count matches the paper. For fixed S and n the supremum over the current boxes is achieved because the possible cardinalities are integers between zero and n^d. Taking such a box for each n matches the paper's limsup over all choices of the current box. Taking the supremum over S and indexing d by n + 1 then gives the stated dimension limit.",
+      "definitions": "Use the nearest-neighbor graph on integer d-tuples. An independent set is odd independent when every outside vertex has zero or an odd number of neighbors in it. For a fixed set take the upper density over translated boxes, then take the supremum of those upper densities over all such sets.",
+      "hypotheses": "The dimensions and source box side lengths are positive integers. All integer lower corners are allowed and the full lattice in each fixed dimension has finite open neighborhoods.",
+      "reviewer": "site-review-oSuDc5V8wJSo-F6laUn1VWTHvnnexQkHew8MftCURlo",
+      "scope": "The target covers Conjecture 28 in full. Problem 27 concerns grid parameters more broadly. Problem 29 concerns the four-neighbor pattern in finite square grids and its planar density consequence.",
+      "source_statement": "Caro, Petruševski, Škrekovski and Tuza, arXiv:2510.01897v1, §6.1, Conjecture 28, page 26. The underlying density is defined just before Proposition 13 on page 10 and odd independence is defined on pages 1 and 2."
+    },
+    "dependencies": "The frozen statement imports Mathlib for graphs, finite enumeration, real suprema and filters. Its grid and density definitions are adapted from TrureTuring revision 837f9c718ae0607cf45876459311ba4677717d22. The solution invokes the fixed upstream disproof separately.",
+    "domains": "Dimensions and box lengths are natural numbers, corner and vertex coordinates are integers, selected vertices form arbitrary sets, and the density and convergence constant are real.",
+    "nonvacuity": "The lattice has vertices and edges in every positive dimension. Empty and singleton sets are admissible, and all normalized counts for positive side lengths belong to the closed interval from zero to one.",
+    "preparer": "site-publication-6b07dc7d4cb53135f947b8a56217b15e88fb1536",
+    "reviewer": "site-review-oSuDc5V8wJSo-F6laUn1VWTHvnnexQkHew8MftCURlo",
+    "source_sha256": "5dd3730087dc05657decaa4c9913988ccc6d993ad728e2a02d1a18e9ce0551cb",
+    "target_digest": "b4073e95cc5d0d11c581b6b79a287d4c45fcba79ea9395b868109e65af2193ff"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Yair Caro",
+      "Mirko Petruševski",
+      "Riste Škrekovski",
+      "Zsolt Tuza"
+    ],
+    "locator": "§6.1, Conjecture 28, p. 26. The density is defined in the paragraph immediately preceding Proposition 13 on p. 10.",
+    "path": "README.md",
+    "prior_credit": "The original paper’s Theorem 14 establishes the lower bound 1/3 in every positive dimension using a strong odd 3-coloring. The pinned TrureTuring formalization establishes the limit 1/2 using periodic grid sets from binary cubes and an independent-set bound.",
+    "revision": "6b07dc7d4cb53135f947b8a56217b15e88fb1536",
+    "sha256": "5dd3730087dc05657decaa4c9913988ccc6d993ad728e2a02d1a18e9ce0551cb"
+  },
+  "source_digest": "5dd3730087dc05657decaa4c9913988ccc6d993ad728e2a02d1a18e9ce0551cb",
+  "sources": {
+    "README.md": {
+      "sha256": "5dd3730087dc05657decaa4c9913988ccc6d993ad728e2a02d1a18e9ce0551cb"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\n/-!\nDefinitions adapted from TrureTuring (Apache-2.0), revision\n837f9c718ae0607cf45876459311ba4677717d22.\n-/\n\nopen Filter Topology\n\nabbrev IntegerGridConjecture28.Vertex (d : ℕ) := Fin d → ℤ\n\n/-- The nearest-neighbor graph on the full integer lattice. -/\ndef IntegerGridConjecture28.grid (d : ℕ) : SimpleGraph (IntegerGridConjecture28.Vertex d) where\n  Adj x y := ∃ i, (y i = x i + 1 ∨ y i = x i - 1) ∧\n    ∀ j, j ≠ i → y j = x j\n  symm.symm := by\n    rintro x y ⟨i, hi, h⟩\n    exact ⟨i, by omega, fun j hj => (h j hj).symm⟩\n  loopless.irrefl := by\n    rintro x ⟨i, hi, _⟩\n    omega\n\n/-- An independent set with zero or an odd number of neighbors at each outside vertex. -/\ndef IntegerGridConjecture28.IsOddIndependent {V : Type*} (G : SimpleGraph V) (S : Set V) : Prop :=\n  G.IsIndepSet S ∧ ∀ x ∉ S, (G.neighborSet x ∩ S).Finite ∧\n    ((G.neighborSet x ∩ S).ncard = 0 ∨ Odd (G.neighborSet x ∩ S).ncard)\n\nprivate def boxPoint {d n : ℕ} (a : IntegerGridConjecture28.Vertex d)\n    (t : Fin d → Fin n) : IntegerGridConjecture28.Vertex d :=\n  fun i => a i + (t i).val\n\nprivate theorem boxPoint_injective {d n : ℕ} (a : IntegerGridConjecture28.Vertex d) :\n    Function.Injective (boxPoint (n := n) a) := by\n  intro t u h\n  funext i\n  apply Fin.ext\n  have he := congrFun h i\n  dsimp [boxPoint] at he\n  omega\n\n/-- The side-`n` box with arbitrary integer lower corner `a`. -/\nnoncomputable def IntegerGridConjecture28.box {d : ℕ}\n    (a : IntegerGridConjecture28.Vertex d) (n : ℕ) : Finset (IntegerGridConjecture28.Vertex d) :=\n  Finset.univ.map ⟨boxPoint (n := n) a, boxPoint_injective a⟩\n\nopen scoped Classical in\nprivate noncomputable def selected {V : Type*} (S : Set V) (T : Finset V) : Finset V :=\n  T.filter (· ∈ S)\n\n/-- The fraction of selected vertices in the translated box. -/\nnoncomputable def IntegerGridConjecture28.boxDensity {d : ℕ}\n    (S : Set (IntegerGridConjecture28.Vertex d)) (a : IntegerGridConjecture28.Vertex d) (n : ℕ) : ℝ :=\n  ((selected S (IntegerGridConjecture28.box a n)).card : ℝ) / (n : ℝ)^d\n\n/-- For each side length, take the supremum over all translations before taking the limsup. -/\nnoncomputable def IntegerGridConjecture28.upperDensity {d : ℕ}\n    (S : Set (IntegerGridConjecture28.Vertex d)) : ℝ :=\n  limsup (fun n => ⨆ a : IntegerGridConjecture28.Vertex d, IntegerGridConjecture28.boxDensity S a n)\n    atTop\n\n/-- The supremum of the upper densities of all odd-independent sets in dimension `d`. -/\nnoncomputable def IntegerGridConjecture28.oddGridDensity (d : ℕ) : ℝ :=\n  ⨆ S : {S : Set (IntegerGridConjecture28.Vertex d) //\n    IntegerGridConjecture28.IsOddIndependent (IntegerGridConjecture28.grid d) S},\n    IntegerGridConjecture28.upperDensity S.val\n\n/-- Conjecture 28 of arXiv:2510.01897v1, with dimensions indexed by `n + 1`. -/\ndef wishpool_target_prop : Prop :=\n  Tendsto (fun n : ℕ => IntegerGridConjecture28.oddGridDensity (n + 1)) atTop (𝓝 (1 / 3 : ℝ))\n",
+    "state": "preparing",
+    "target_digest": "b4073e95cc5d0d11c581b6b79a287d4c45fcba79ea9395b868109e65af2193ff"
+  },
+  "target_id": "proposition"
+}

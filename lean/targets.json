@@ -24,6 +24,30 @@
           "value": "该极限刻画高维网格里奇独立集所能达到的密度，并判断强奇三染色给出的密度下界在渐近意义下是否最优。"
         }
       },
+      "review": {
+        "boundary_cases": "The target covers dimension one and all successors. Zero dimension is excluded by the sequence index. Side length one gives a singleton box. Side length zero is an auxiliary value irrelevant to atTop.",
+        "correspondence": {
+          "conclusion": "The frozen proposition asserts convergence of the grid density through the positive integer dimensions to the real number 1/3.",
+          "correspondence": "An integer vector plus a Fin n offset in each coordinate lists exactly the side-n box. The normalized count matches the paper. For fixed S and n the supremum over the current boxes is achieved because the possible cardinalities are integers between zero and n^d. Taking such a box for each n matches the paper's limsup over all choices of the current box. Taking the supremum over S and indexing d by n + 1 then gives the stated dimension limit.",
+          "definitions": "Use the nearest-neighbor graph on integer d-tuples. An independent set is odd independent when every outside vertex has zero or an odd number of neighbors in it. For a fixed set take the upper density over translated boxes, then take the supremum of those upper densities over all such sets.",
+          "hypotheses": "The dimensions and source box side lengths are positive integers. All integer lower corners are allowed and the full lattice in each fixed dimension has finite open neighborhoods.",
+          "reviewer": "site-review-oSuDc5V8wJSo-F6laUn1VWTHvnnexQkHew8MftCURlo",
+          "scope": "The target covers Conjecture 28 in full. Problem 27 concerns grid parameters more broadly. Problem 29 concerns the four-neighbor pattern in finite square grids and its planar density consequence.",
+          "source_statement": "Caro, Petruševski, Škrekovski and Tuza, arXiv:2510.01897v1, §6.1, Conjecture 28, page 26. The underlying density is defined just before Proposition 13 on page 10 and odd independence is defined on pages 1 and 2."
+        },
+        "dependencies": "The frozen statement imports Mathlib for graphs, finite enumeration, real suprema and filters. Its grid and density definitions are adapted from TrureTuring revision 837f9c718ae0607cf45876459311ba4677717d22. The solution invokes the fixed upstream disproof separately.",
+        "domains": "Dimensions and box lengths are natural numbers, corner and vertex coordinates are integers, selected vertices form arbitrary sets, and the density and convergence constant are real.",
+        "evidence": {
+          "audit_sha256": "b35a30bdb201cf2383c9d868da38c4508311bf4ae0b4cab063aa633498a0d92c",
+          "owner_pull_request": 1,
+          "proposal_sha256": "134e0b70f79bb45b5afbc3613d71c7ce9ef50568f703add776ceec33ce7937fd"
+        },
+        "nonvacuity": "The lattice has vertices and edges in every positive dimension. Empty and singleton sets are admissible, and all normalized counts for positive side lengths belong to the closed interval from zero to one.",
+        "preparer": "site-publication-6b07dc7d4cb53135f947b8a56217b15e88fb1536",
+        "reviewer": "site-review-oSuDc5V8wJSo-F6laUn1VWTHvnnexQkHew8MftCURlo",
+        "source_sha256": "5dd3730087dc05657decaa4c9913988ccc6d993ad728e2a02d1a18e9ce0551cb",
+        "target_digest": "b4073e95cc5d0d11c581b6b79a287d4c45fcba79ea9395b868109e65af2193ff"
+      },
       "source": {
         "authors": [
           "Yair Caro",
@@ -37,7 +61,7 @@
         "revision": "6b07dc7d4cb53135f947b8a56217b15e88fb1536",
         "sha256": "5dd3730087dc05657decaa4c9913988ccc6d993ad728e2a02d1a18e9ce0551cb"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "b4073e95cc5d0d11c581b6b79a287d4c45fcba79ea9395b868109e65af2193ff"
     }
   }
