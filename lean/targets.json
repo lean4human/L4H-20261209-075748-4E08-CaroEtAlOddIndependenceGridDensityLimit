@@ -9,5 +9,36 @@
   "harness_revision": "3c7feca4c5b3db77c2eb837228d8c3240ce17095",
   "repository": "lean4human/L4H-20261209-075748-4E08-CaroEtAlOddIndependenceGridDensityLimit",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For each positive integer $d$, let $G_{d;\\infty}$ be the Cartesian product of $d$ doubly infinite paths on the vertex set $\\mathbb Z^d$. Let $\\varrho_{\\mathrm{od}}(G_{d;\\infty})$ be its odd independence density. Decide whether the following conjecture holds as $d$ tends to infinity through the positive integers.\n\n$$\\lim_{d\\to\\infty}\\varrho_{\\mathrm{od}}(G_{d;\\infty})=\\frac{1}{3}.$$",
+          "title": "Caro, Petruševski, Škrekovski and Tuza’s Conjecture 28 on odd independence density in integer grids",
+          "value": "This limit determines how large odd independent sets can be in high-dimensional grids and whether the density bound from strong odd 3-coloring is asymptotically sharp."
+        },
+        "zh": {
+          "statement": "对每个正整数 $d$，令 $G_{d;\\infty}$ 为 $d$ 条双向无穷路径的笛卡尔积，其顶点集为 $\\mathbb Z^d$。记其奇独立密度为 $\\varrho_{\\mathrm{od}}(G_{d;\\infty})$。判断下述猜想是否成立，其中 $d$ 遍历正整数并趋于无穷。\n\n$$\\lim_{d\\to\\infty}\\varrho_{\\mathrm{od}}(G_{d;\\infty})=\\frac{1}{3}.$$",
+          "title": "Caro、Petruševski、Škrekovski 与 Tuza 的猜想 28（高维整数网格的奇独立密度）",
+          "value": "该极限刻画高维网格里奇独立集所能达到的密度，并判断强奇三染色给出的密度下界在渐近意义下是否最优。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Yair Caro",
+          "Mirko Petruševski",
+          "Riste Škrekovski",
+          "Zsolt Tuza"
+        ],
+        "locator": "§6.1, Conjecture 28, p. 26. The density is defined in the paragraph immediately preceding Proposition 13 on p. 10.",
+        "path": "README.md",
+        "prior_credit": "The original paper’s Theorem 14 establishes the lower bound 1/3 in every positive dimension using a strong odd 3-coloring. The pinned TrureTuring formalization establishes the limit 1/2 using periodic grid sets from binary cubes and an independent-set bound.",
+        "revision": "6b07dc7d4cb53135f947b8a56217b15e88fb1536",
+        "sha256": "5dd3730087dc05657decaa4c9913988ccc6d993ad728e2a02d1a18e9ce0551cb"
+      },
+      "state": "preparing",
+      "target_digest": "b4073e95cc5d0d11c581b6b79a287d4c45fcba79ea9395b868109e65af2193ff"
+    }
+  }
 }
