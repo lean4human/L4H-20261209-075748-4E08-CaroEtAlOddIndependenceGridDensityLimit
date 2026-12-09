@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "When d equals one the graph is the two-way infinite integer path. The auxiliary definition at dimension zero is outside the sequence tested by the conjecture.",
+      "clause": "integer-grid",
+      "conclusion": "The edge predicate changes exactly one coordinate by one unit, leaving all others equal. The unchanged coordinates and the unit step together characterize the Cartesian product adjacency.",
+      "definitions": "Fin d → ℤ realizes the Cartesian product of d doubly infinite paths. The two signs of a unit coordinate step give precisely the edges of that graph.",
+      "dependencies": "The graph uses Mathlib SimpleGraph, Fin and integer arithmetic. The proofs of symmetry and irreflexivity supply the graph structure and leave the edge predicate as stated.",
+      "hypotheses": "The conjecture uses the full lattice in each finite positive dimension, with all integer coordinates allowed. No finiteness or nonnegativity restriction is imposed on vertex coordinates.",
+      "nonvacuity": "The zero vector belongs to every lattice, and in every positive dimension adding one in a single coordinate gives an adjacent vertex.",
+      "quantifiers": "For each positive dimension d, vertices range over all integer-valued functions on Fin d. Adjacency quantifies over a coordinate i and requires equality at every other coordinate.",
+      "scope_and_credit": "The four authors use the full integer grid on pages 10 and 26 of arXiv:2510.01897v1. The frozen Lean file credits the grid definitions to the pinned TrureTuring adaptation.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "An outside vertex with no selected neighbors satisfies the zero branch. A positive even count fails the predicate. For a selected vertex, independence already excludes selected neighbors.",
+      "clause": "odd-independent-sets",
+      "conclusion": "The Lean predicate holds exactly when the set is independent and every unselected vertex has either no selected neighbor or an odd number of selected neighbors.",
+      "definitions": "The open neighbor set intersected with S gives exactly the selected neighbors, and Set.ncard counts this finite intersection. Zero and odd counts implement the source disjunction.",
+      "dependencies": "Mathlib provides IsIndepSet, neighborSet, Set.Finite, Set.ncard and Odd. Local finiteness follows from indexing the lattice steps by a coordinate and a sign.",
+      "hypotheses": "Every open neighborhood has 2d elements in the lattice. The explicit finiteness of its intersection with S follows automatically, even if S itself is infinite.",
+      "nonvacuity": "The empty set satisfies the zero branch everywhere. Any singleton also satisfies the predicate because the graph has no loops and every outside vertex has zero or one selected neighbor.",
+      "quantifiers": "The parity condition is imposed on every vertex x outside S. The independence conjunct applies to all pairs of vertices in S.",
+      "scope_and_credit": "The abstract on page 1 and the introduction on page 2 give this predicate. Definition 9 on page 7 concerns a separate finite-square notion with a different outside-vertex condition.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For n equal to one the box is the singleton containing its lower corner. For n equal to zero in a positive dimension the box is empty, and that auxiliary value does not affect a limit at infinity.",
+      "clause": "translated-box-fraction",
+      "conclusion": "The real quotient in boxDensity is exactly the number of selected vertices inside the translated box divided by the number of vertices in that box.",
+      "definitions": "Finset.univ contains the n^d possible offset vectors. Adding a is injective in each coordinate, so the image lists each box vertex once and the filtered cardinality counts its intersection with S.",
+      "dependencies": "Finset.map uses the injection proved for boxPoint. Finset.filter uses classical decidability for set membership, and the finite count is cast to the reals for division.",
+      "hypotheses": "Positive n makes the real denominator n^d positive. No alignment, sign restriction, or fixed choice of lower corner is imposed on a.",
+      "nonvacuity": "In dimension one with n equal to three and lower corner −2, the box is {−2, −1, 0}. For S equal to {−1}, its selected fraction is 1/3.",
+      "quantifiers": "For every positive side length n and every integer lower corner a, the box contains all vectors of coordinate offsets in Fin n. The selected set S is fixed during this count.",
+      "scope_and_credit": "The page 10 definition immediately preceding Proposition 13 uses all d-fold products of paths on n vertices within the grid. Offsets from an arbitrary integer corner represent these translated boxes.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The limit through side lengths is insensitive to the auxiliary n equal to zero value. No assertion requires the outer supremum across admissible sets to be attained.",
+      "clause": "density-quantifier-order",
+      "conclusion": "The definitions give the supremum of upper densities of individual odd independent sets, with the translate free to vary at each size. For any fixed set and positive size, the possible box counts form a nonempty finite subset of the integers from zero to n^d, so a maximizing corner can be chosen for each n.",
+      "definitions": "upperDensity takes the limsup of the per-size supremum of box fractions. oddGridDensity takes a real supremum over the subtype of sets satisfying the frozen odd independence predicate.",
+      "dependencies": "Mathlib supplies real indexed suprema and the filter limsup. The graph and box definitions fix the independence condition and normalized fractions for these operations.",
+      "hypotheses": "The box fractions lie between zero and one, so the real suprema and limsup have the intended bounded interpretation. Every positive dimension admits the zero corner and the empty admissible set.",
+      "nonvacuity": "At every positive dimension the all-zero corner supplies a box at each size, and the empty set gives a sequence of zero fractions and one admissible upper density.",
+      "quantifiers": "For each fixed admissible S and side length n, the supremum ranges over every lower corner. The limsup then ranges over n tending to infinity. The outer supremum finally ranges over all admissible S.",
+      "scope_and_credit": "This order follows the paragraph before Proposition 13 on page 10. Definition 8 on page 7 gives the planar precursor, and the page 10 definition supplies the d-dimensional normalization.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Dimension one appears at n equal to zero and dimension two at n equal to one. The dimension and box-size limits use separate indices.",
+      "clause": "conjecture-28-limit",
+      "conclusion": "wishpool_target_prop states that the real sequence converges to exactly one third. Theorem 14 of the source supplies the lower bound one third for each dimension and motivates the conjecture.",
+      "definitions": "The sequence uses the frozen oddGridDensity, which already takes the outer supremum after the box-size limsup. The target neighborhood filter belongs to the real number 1/3.",
+      "dependencies": "The target uses Mathlib Tendsto, atTop and the real neighborhood filter. The fixed upstream corrected_limit and result give the subsequent disproof, with the same unfolded target definitions.",
+      "hypotheses": "The only dimension restriction in the source is positivity for the lattice family. The natural successor index realizes that restriction without a separate implication.",
+      "nonvacuity": "The sequence is defined in every positive dimension, with a nonempty family of odd independent sets and bounded box fractions in each dimension.",
+      "quantifiers": "The natural index n runs through all nonnegative integers, so d = n + 1 covers all positive dimensions. Tendsto atTop tests the full sequence along those dimensions.",
+      "scope_and_credit": "Yair Caro, Mirko Petruševski, Riste Škrekovski and Zsolt Tuza posed Conjecture 28 in §6.1 of arXiv:2510.01897v1, page 26. TrureTuring proves the limit one half at the pinned revision. Problem 29 addresses finite planar squares.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "134e0b70f79bb45b5afbc3613d71c7ce9ef50568f703add776ceec33ce7937fd",
+  "repository": "lean4human/L4H-20261209-075748-4E08-CaroEtAlOddIndependenceGridDensityLimit",
+  "reviewer_operation": "site-review-oSuDc5V8wJSo-F6laUn1VWTHvnnexQkHew8MftCURlo",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen README and both publication readings capture Conjecture 28 on page 26, together with the nearest-neighbor lattice, the parity condition on the open neighborhood, and the density definition on page 10. The clauses check the ambient graph, admissible sets, every translated box and its normalized count, the order of the suprema and limsup, and convergence through all positive dimensions to exactly one third. The finite-neighborhood conjunct is automatic on this graph. Indexing by successors and admitting one auxiliary side length at zero preserve the two limits. The original preprint states the conjecture and proves the one-third lower bound in Theorem 14. The fixed TrureTuring result supplies the later disproof.",
+  "source_digest": "5dd3730087dc05657decaa4c9913988ccc6d993ad728e2a02d1a18e9ce0551cb",
+  "target_id": "proposition"
+}
